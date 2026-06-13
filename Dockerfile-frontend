@@ -1,0 +1,14 @@
+FROM braingeneers/braingeneers:latest
+
+RUN sudo apt-get update
+COPY frontend /ixvisuals/frontend
+
+WORKDIR /ixvisuals/frontend
+
+RUN npm install
+RUN npm run build
+
+# Use a static server to serve the build
+RUN npm install -g serve
+
+ENTRYPOINT ["serve", "-s", "build"]

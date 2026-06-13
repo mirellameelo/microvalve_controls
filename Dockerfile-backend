@@ -1,0 +1,11 @@
+# Dockerfile-backend
+FROM braingeneers/braingeneers:latest
+
+# Backend-specific setup
+RUN sudo apt-get update
+RUN python3 -m pip install --force-reinstall git+https://github.com/braingeneers/braingeneerspy.git
+RUN pip install flask_cors
+COPY backend /ixvisuals/backend
+WORKDIR /ixvisuals/backend
+
+ENTRYPOINT python3 app.py
